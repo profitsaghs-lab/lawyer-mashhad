@@ -5,132 +5,215 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>حسن رمضانی خادر | وکیل پایه یک دادگستری</title>
   <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      background: #0b1a2a;
-      font-family: Tahoma, sans-serif;
+    :root{
+      --bg:#0b1a2a;
+      --card:#10243a;
+      --gold:#d4af37;
+      --text:#f5f7fa;
+      --muted:#b6c2cf;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Tahoma,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.7;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1365px,100%);margin:0 auto}
+
+    /* ===== HERO ===== */
+    .wrap{
+      position:relative;
+      width:min(1365px,100vw);
+      margin:0 auto;
+      line-height:0;
+      overflow:hidden;
+      background:#081421;
+    }
+    .hero{
+      width:100%;
+      height:auto;
+      display:block;
+      user-select:none;
+      -webkit-user-drag:none;
     }
 
-    /* قاب اصلی تصویر */
-    .wrap {
-      position: relative;
-      width: min(1365px, 100vw);
-      margin: 0 auto;
-      line-height: 0;
-      overflow: hidden;
+    /* هات‌اسپات‌های دسکتاپ */
+    .hotspot{
+      position:absolute;
+      display:block;
+      border-radius:10px;
+      opacity:0; /* مخفی */
+      border:1px dashed transparent;
+      background:transparent;
+      transition:opacity .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .hotspot:hover,.hotspot:focus,.hotspot:active{
+      opacity:1;
+      border-color:rgba(212,175,55,.95);
+      background:rgba(212,175,55,.16);
     }
 
-    /* تصویر اصلی */
-    .hero {
-      width: 100%;
-      height: auto;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
+    /* ===== Mobile friendly blocks ===== */
+    .mobile-panel{
+      display:none;
+      padding:14px 12px 90px;
+    }
+    .mobile-title{
+      font-size:18px;
+      margin:6px 0 10px;
+      color:#fff;
+    }
+    .mobile-sub{
+      font-size:14px;
+      color:var(--muted);
+      margin:0 0 12px;
+    }
+    .mobile-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .m-btn{
+      min-height:48px; /* لمس‌پذیر */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:10px;
+      border-radius:12px;
+      background:var(--card);
+      border:1px solid rgba(212,175,55,.25);
+      font-size:14px;
+      color:#fff;
+    }
+    .m-btn.primary{
+      background:linear-gradient(180deg,#d8b447,#b99222);
+      color:#111;
+      font-weight:bold;
+      border:none;
     }
 
-    /* لینک‌های نامرئی */
-    .hotspot {
-      position: absolute;
-      display: block;
-      border-radius: 10px;
-      outline: none;
+    /* نوار چسبان پایین موبایل */
+    .sticky-bar{
+      display:none;
+      position:fixed;
+      left:0; right:0; bottom:0;
+      z-index:999;
+      padding:8px;
+      background:rgba(6,14,24,.92);
+      backdrop-filter: blur(6px);
+      border-top:1px solid rgba(255,255,255,.08);
+      gap:8px;
+    }
+    .sticky-bar a{
+      flex:1;
+      min-height:46px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:14px;
+      font-weight:bold;
+    }
+    .call{background:#17324e}
+    .wa{background:#1f7a4a}
+    .reserve{background:#c9a12f;color:#111}
 
-      /* حالت عادی: کاملاً مخفی */
-      opacity: 0;
-      border: 1px dashed transparent;
-      background: transparent;
-
-      transition: opacity .2s ease, background-color .2s ease, border-color .2s ease;
+    /* دسکتاپ: فقط هات‌اسپات */
+    @media (min-width: 901px){
+      .mobile-panel,.sticky-bar{display:none}
     }
 
-    /* فقط هنگام هاور/فوکوس/لمس دیده شوند */
-    .hotspot:hover,
-    .hotspot:focus,
-    .hotspot:active {
-      opacity: 1;
-      border-color: rgba(212, 175, 55, .95);
-      background: rgba(212, 175, 55, .14);
-    }
-
-    /* دسترسی‌پذیری بهتر برای کیبورد */
-    .hotspot:focus-visible {
-      opacity: 1;
-      border-color: rgba(212, 175, 55, .95);
-      background: rgba(212, 175, 55, .20);
+    /* موبایل/تبلت کوچک: هات‌اسپات خاموش، دکمه‌های بزرگ روشن */
+    @media (max-width: 900px){
+      .hotspot{display:none}
+      .mobile-panel{display:block}
+      .sticky-bar{display:flex}
+      .hero{max-height:58vh; object-fit:contain; background:#081421}
     }
   </style>
 </head>
 <body>
 
+  <!-- تصویر -->
   <div class="wrap">
     <img class="hero" src="./hero.jpg" alt="وکیل حسن رمضانی خادر" />
 
+    <!-- ====== هات‌اسپات دسکتاپ ====== -->
     <!-- منوی بالا -->
-    <a class="hotspot" href="https://profitsaghs-lab.github.io/lawyer-mashhad/" title="صفحه اصلی"
+    <a class="hotspot" href="https://profitsaghs-lab.github.io/lawyer-mashhad/" title="صفحه اصلی" aria-label="صفحه اصلی"
        style="top:1.6%; right:31.0%; width:6.8%; height:5.0%"></a>
-
-    <a class="hotspot" href="#about" title="درباره وکیل"
+    <a class="hotspot" href="#about" title="درباره وکیل" aria-label="درباره وکیل"
        style="top:1.6%; right:38.2%; width:7.5%; height:5.0%"></a>
-
-    <a class="hotspot" href="#services" title="دعاوی و تخصص‌ها"
+    <a class="hotspot" href="#services" title="دعاوی و تخصص‌ها" aria-label="دعاوی و تخصص‌ها"
        style="top:1.6%; right:46.0%; width:9.7%; height:5.0%"></a>
-
-    <a class="hotspot" href="#online-services" title="خدمات آنلاین"
+    <a class="hotspot" href="#online-services" title="خدمات آنلاین" aria-label="خدمات آنلاین"
        style="top:1.6%; right:56.2%; width:8.2%; height:5.0%"></a>
-
-    <a class="hotspot" href="#articles" title="مجلات حقوقی و دانستنی‌ها"
+    <a class="hotspot" href="#articles" title="مجلات حقوقی و دانستنی‌ها" aria-label="مجلات حقوقی و دانستنی‌ها"
        style="top:1.6%; right:64.9%; width:11.0%; height:5.0%"></a>
-
-    <a class="hotspot" href="#media" title="گالری و رسانه"
+    <a class="hotspot" href="#media" title="گالری و رسانه" aria-label="گالری و رسانه"
        style="top:1.6%; right:76.4%; width:8.0%; height:5.0%"></a>
-
-    <a class="hotspot" href="#contact" title="تماس با ما"
+    <a class="hotspot" href="#contact" title="تماس با ما" aria-label="تماس با ما"
        style="top:1.6%; right:84.9%; width:6.2%; height:5.0%"></a>
 
-    <!-- دکمه‌های بالا-چپ -->
-    <a class="hotspot" href="tel:+989150750579" title="تماس فوری"
+    <!-- بالا-چپ -->
+    <a class="hotspot" href="tel:+989150750579" title="تماس فوری" aria-label="تماس فوری"
        style="top:1.8%; left:13.8%; width:12.5%; height:5.3%"></a>
-
-    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="رزرو آنلاین نوبت"
+    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="رزرو آنلاین نوبت" aria-label="رزرو آنلاین نوبت"
        style="top:1.8%; left:2.8%; width:10.5%; height:5.3%"></a>
 
-    <!-- دکمه‌های وسط -->
+    <!-- وسط -->
     <a class="hotspot"
        href="https://wa.me/989150750579?text=سلام%20برای%20ارسال%20مدارک%20پرونده%20و%20بررسی%20اولیه%20پیام%20دادم"
-       target="_blank" rel="noopener"
-       title="ارسال مدارک پرونده و بررسی اولیه"
+       target="_blank" rel="noopener" title="ارسال مدارک پرونده و بررسی اولیه" aria-label="ارسال مدارک پرونده و بررسی اولیه"
        style="top:44.2%; right:39.1%; width:17.2%; height:6.8%"></a>
-
     <a class="hotspot"
        href="https://wa.me/989150750579?text=سلام%20برای%20رزرو%20نوبت%20مشاوره%20فوری%20پیام%20دادم"
-       target="_blank" rel="noopener"
-       title="رزرو نوبت مشاوره فوری"
+       target="_blank" rel="noopener" title="رزرو نوبت مشاوره فوری" aria-label="رزرو نوبت مشاوره فوری"
        style="top:44.2%; right:56.7%; width:13.0%; height:6.8%"></a>
 
-    <!-- ردیف پایین -->
-    <a class="hotspot" href="#petition" title="عریضه‌نویسی و شکواییه"
+    <!-- پایین -->
+    <a class="hotspot" href="#petition" title="عریضه‌نویسی و شکواییه" aria-label="عریضه‌نویسی و شکواییه"
        style="top:71.2%; right:25.9%; width:16.0%; height:8.9%"></a>
-
-    <a class="hotspot" href="#calculator" title="محاسبه‌گر حقوق آنلاین"
+    <a class="hotspot" href="#calculator" title="محاسبه‌گر حقوق آنلاین" aria-label="محاسبه‌گر حقوق آنلاین"
        style="top:71.2%; right:42.2%; width:16.0%; height:8.9%"></a>
-
-    <a class="hotspot" href="#defense" title="لایحه‌نویسی دفاعی"
+    <a class="hotspot" href="#defense" title="لایحه‌نویسی دفاعی" aria-label="لایحه‌نویسی دفاعی"
        style="top:71.2%; right:58.5%; width:16.0%; height:8.9%"></a>
-
-    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="چت آنلاین و اضطراری با وکیل"
+    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="چت آنلاین و اضطراری با وکیل" aria-label="چت آنلاین و اضطراری با وکیل"
        style="top:71.2%; right:74.8%; width:20.0%; height:8.9%"></a>
-
-    <!-- پایین تصویر -->
-    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="چت نوبت"
-       style="top:92.0%; left:2.0%; width:9.0%; height:5.3%"></a>
-
-    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="رزرو آنلاین نوبت"
-       style="top:92.0%; left:89.4%; width:9.6%; height:5.3%"></a>
   </div>
 
-  <!-- مقصدهای داخلی (فعلاً خالی تا لینک‌های # خطا ندهند) -->
+  <!-- ====== نسخه موبایل (User-Friendly) ====== -->
+  <section class="container mobile-panel">
+    <h2 class="mobile-title">دسترسی سریع</h2>
+    <p class="mobile-sub">برای راحتی در موبایل، روی دکمه‌های زیر بزنید:</p>
+
+    <div class="mobile-grid">
+      <a class="m-btn primary" href="tel:+989150750579">📞 تماس فوری</a>
+      <a class="m-btn primary" href="https://wa.me/989150750579" target="_blank" rel="noopener">💬 واتساپ</a>
+
+      <a class="m-btn" href="#about">درباره وکیل</a>
+      <a class="m-btn" href="#services">دعاوی و تخصص‌ها</a>
+
+      <a class="m-btn" href="#online-services">خدمات آنلاین</a>
+      <a class="m-btn" href="#articles">مجلات حقوقی</a>
+
+      <a class="m-btn" href="#media">گالری و رسانه</a>
+      <a class="m-btn" href="#contact">تماس با ما</a>
+    </div>
+  </section>
+
+  <nav class="sticky-bar">
+    <a class="call" href="tel:+989150750579">تماس</a>
+    <a class="wa" href="https://wa.me/989150750579" target="_blank" rel="noopener">واتساپ</a>
+    <a class="reserve" href="https://wa.me/989150750579?text=سلام%20برای%20رزرو%20نوبت%20پیام%20دادم" target="_blank" rel="noopener">رزرو</a>
+  </nav>
+
+  <!-- مقصدهای داخلی -->
   <section id="about"></section>
   <section id="services"></section>
   <section id="online-services"></section>
