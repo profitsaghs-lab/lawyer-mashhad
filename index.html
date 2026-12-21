@@ -1,176 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>حسن رمضانی خادر | وکیل پایه یک دادگستری</title>
-  <meta name="description" content="وب‌سایت رسمی حسن رمضانی خادر، وکیل پایه یک دادگستری در مشهد">
   <style>
     :root{
-      --nav:#0a1730;
       --bg:#0b1830;
-      --panel:#1a2a42;
-      --panel2:#13233c;
-      --gold:#d4af37;
-      --gold2:#f3db84;
-      --text:#f5f7fa;
-      --muted:#bfd0e2;
+      --nav:#0a1730;
+      --card:#12243d;
       --line:rgba(212,175,55,.45);
+      --gold1:#f3dc88;
+      --gold2:#d4af37;
+      --txt:#f5f7fa;
     }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);font-family:Tahoma,sans-serif;color:var(--text)}
+    body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,sans-serif}
     a{text-decoration:none;color:inherit}
-    .site{width:min(1366px,100vw);margin:0 auto;background:#0a1831}
+    .wrap{max-width:1366px;margin:0 auto;background:#0a1730}
 
-    /* ===== Header ===== */
-    .topbar{
-      height:78px;background:var(--nav);border-bottom:1px solid var(--line);
-      display:flex;align-items:center;justify-content:space-between;padding:0 14px;
-    }
-    .left-actions{display:flex;gap:10px}
-    .cta{
-      min-width:145px;height:38px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-      border:1px solid rgba(255,255,255,.2);font-weight:700;font-size:14px
-    }
-    .cta.gold{background:linear-gradient(90deg,#b99224,var(--gold2),#b99224);color:#111}
-    .cta.blue{background:#215a9e}
-
+    .top{height:78px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:var(--nav);border-bottom:1px solid var(--line)}
+    .left{display:flex;gap:10px}
+    .btn{height:38px;padding:0 14px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.22)}
+    .btn.gold{background:linear-gradient(90deg,#b89023,var(--gold1),#b89023);color:#111}
+    .btn.blue{background:#1f4f88}
     .brand{display:flex;align-items:center;gap:10px}
-    .brand .txt{line-height:1.4;text-align:right}
-    .brand .txt b{font-size:18px}
-    .brand .txt small{font-size:12px;color:#d9e3ee}
-    .logo{
-      width:48px;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:50%;
-      display:flex;align-items:center;justify-content:center;font-size:22px
-    }
+    .logo{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+    .brand b{font-size:18px}
+    .brand small{font-size:12px;color:#d7e2ef}
 
-    .menu{
-      height:44px;background:#0b1a33;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-      display:flex;align-items:center;justify-content:center;gap:22px;font-size:14px;font-weight:700;
-      position:relative;z-index:20;
-    }
-    .menu .item{position:relative;padding:8px 2px}
-    .menu .item:hover{color:#ffe8a3}
-    .dropdown{
-      position:absolute;top:40px;right:-10px;min-width:150px;background:#173052;border:1px solid var(--line);
-      border-radius:10px;padding:6px;display:none
-    }
-    .item:hover .dropdown{display:block}
-    .dropdown a{display:block;padding:8px;border-radius:8px}
-    .dropdown a:hover{background:rgba(255,255,255,.08)}
+    .menu{height:44px;display:flex;gap:18px;align-items:center;justify-content:center;background:#0c1a33;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
 
-    /* ===== Hero image ===== */
-    .hero-wrap{position:relative;line-height:0}
-    .hero{width:100%;display:block}
+    .hero{position:relative;line-height:0}
+    .hero img{width:100%;display:block}
+    .hero-text{position:absolute;top:34%;left:12%;right:12%;text-align:center;line-height:1.8}
+    .hero-text h1{margin:0;font-size:54px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+    .hero-text p{margin:0;font-size:26px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.55)}
 
-    /* Text over hero */
-    .hero-text{
-      position:absolute;top:34%;right:18%;left:12%;text-align:center;line-height:1.8;z-index:5
-    }
-    .hero-text h1{margin:0;font-size:56px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-    .hero-text p{margin:2px 0 0;font-size:27px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+    .cta{position:absolute;top:56%;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+    .cta a{min-width:295px;height:50px;border-radius:11px;border:1px solid #9f8023;background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#111;font-size:27px;font-weight:800;display:flex;align-items:center;justify-content:center}
 
-    .hero-cta{
-      position:absolute;top:56%;left:50%;transform:translateX(-50%);
-      display:flex;gap:12px;z-index:6
-    }
-    .hero-cta a{
-      min-width:300px;height:52px;border-radius:12px;font-size:28px;font-weight:800;
-      display:flex;align-items:center;justify-content:center;border:1px solid #9d7d1f;
-      background:linear-gradient(180deg,#f1d878,#d0a935);color:#111;
-      box-shadow:0 6px 14px rgba(0,0,0,.35)
-    }
+    .services{width:min(1120px,94%);margin:-6px auto 0;background:linear-gradient(180deg,#1a2b45,#13233d);border:1px solid var(--line);border-radius:16px;padding:14px 10px;position:relative}
+    .services-title{position:absolute;top:-30px;right:14px;background:linear-gradient(180deg,#1a2b45,#13233d);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:7px 14px;font-weight:700}
+    .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .sitem{padding:8px 10px;text-align:center;border-left:1px solid rgba(255,255,255,.08)}
+    .sitem:last-child{border-left:none}
+    .sitem .ic{font-size:22px;color:#f2d46f}
+    .sitem b{display:block;margin-top:6px;font-size:28px}
 
-    /* 4 service strip */
-    .strip-wrap{
-      margin:-8px auto 0;width:min(1120px,94%);position:relative;z-index:10;
-      background:linear-gradient(180deg,var(--panel),var(--panel2));
-      border:1px solid var(--line);border-radius:18px;padding:18px 14px;
-      box-shadow:0 8px 16px rgba(0,0,0,.28);
-    }
-    .strip-head{
-      position:absolute;right:14px;top:-34px;background:linear-gradient(180deg,var(--panel),var(--panel2));
-      border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;padding:8px 16px;font-weight:700
-    }
-    .strip{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:8px
-    }
-    .s-item{
-      border-left:1px solid rgba(255,255,255,.08);padding:8px 12px;text-align:center
-    }
-    .s-item:last-child{border-left:none}
-    .s-item .ic{display:block;font-size:24px;color:#f2d46f;margin-bottom:8px}
-    .s-item b{font-size:31px}
-
-    /* Footer blocks */
-    .footer{
-      margin-top:12px;border-top:1px solid var(--line);padding:18px 10px 14px;
-      background:radial-gradient(ellipse at top,#0e2142 0%,#0a1833 60%);
-    }
+    .footer{margin-top:10px;border-top:1px solid var(--line);padding:12px 8px;background:radial-gradient(ellipse at top,#0f2142,#0a1732 60%)}
     .fgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:10px}
-    .box{
-      border:1px solid var(--line);border-radius:12px;background:rgba(10,23,46,.55);padding:10px
-    }
-    .box h3{margin:0 0 8px;font-size:36px}
-    .box p,.box li{margin:3px 0;font-size:26px;color:#dbe6f2}
+    .box{border:1px solid var(--line);border-radius:11px;background:rgba(10,25,49,.55);padding:10px}
+    .box h3{margin:0 0 8px;font-size:30px}
+    .box p,.box li{margin:3px 0;font-size:22px;color:#dbe6f2}
     .box ul{margin:0;padding-right:18px}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .chip{
-      padding:6px 12px;border-radius:9px;font-size:22px;background:#173a63;border:1px solid var(--line)
-    }
-    .chip.gold{background:linear-gradient(180deg,#f1d878,#d0a935);color:#111;border:none}
-
-    .licenses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-    .lic{
-      min-height:58px;border:1px dashed var(--line);border-radius:10px;
-      display:flex;align-items:center;justify-content:center;font-size:20px;color:#dbe6f2
-    }
-
-    .map iframe{width:100%;height:170px;border:0;border-radius:10px}
-
-    .copyright{
-      margin-top:8px;text-align:center;color:#c8d7e8;font-size:20px
-    }
-
-    /* floating bottom */
-    .floating{
-      position:fixed;bottom:10px;right:10px;display:flex;gap:6px;z-index:60
-    }
-    .floating a{
-      width:40px;height:40px;border-radius:10px;background:#fff;color:#111;
-      display:flex;align-items:center;justify-content:center;font-size:20px
-    }
-    .floating a.chat{border-radius:50%;background:linear-gradient(180deg,#f1d878,#d0a935)}
-
-    .book-fixed{
-      position:fixed;left:10px;bottom:10px;z-index:60;
-      min-width:180px;height:44px;border-radius:14px;background:linear-gradient(90deg,#b99224,#f3db84,#b99224);
-      color:#111;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1px solid #8f7523
-    }
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip{padding:6px 12px;border-radius:9px;background:#173a63;border:1px solid var(--line);font-size:18px}
+    .chip.gold{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#111;border:none}
+    .licenses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .lic{min-height:56px;border:1px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .map iframe{width:100%;height:170px;border:0;border-radius:9px}
+    .copy{text-align:center;font-size:16px;color:#c7d7ea;margin-top:8px}
 
     @media (max-width:980px){
       .menu{display:none}
-      .hero-text{display:none}
-      .hero-cta{display:none}
-      .strip{grid-template-columns:1fr 1fr}
+      .hero-text,.cta{display:none}
+      .sgrid{grid-template-columns:1fr 1fr}
       .fgrid{grid-template-columns:1fr}
-      .box h3{font-size:24px}
-      .box p,.box li,.chip,.lic,.copyright{font-size:16px}
+      .box h3{font-size:22px}
+      .box p,.box li,.chip,.lic{font-size:15px}
     }
   </style>
 </head>
 <body>
-  <div class="site">
-
-    <!-- Header -->
-    <header class="topbar">
-      <div class="left-actions">
-        <a class="cta gold" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت%20پیام%20دادم" target="_blank">رزرو آنلاین نوبت</a>
-        <a class="cta blue" href="tel:+989155705979">تماس فوری: 09155705979</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="left">
+        <a class="btn gold" href="https://wa.me/989155705979" target="_blank" rel="noopener">رزرو آنلاین نوبت</a>
+        <a class="btn blue" href="tel:+989155705979">تماس فوری: 09155705979</a>
       </div>
-
       <div class="brand">
-        <div class="txt">
+        <div>
           <b>حسن رمضانی خادر</b><br>
           <small>وکیل پایه یک دادگستری و مشاور حقوقی</small>
         </div>
@@ -178,85 +88,55 @@
       </div>
     </header>
 
-    <!-- menu -->
     <nav class="menu">
-      <a class="item" href="#">صفحه اصلی</a>
-      <a class="item" href="#about">درباره وکیل</a>
-
-      <div class="item">دعاوی و تخصص‌ها ▾
-        <div class="dropdown">
-          <a href="#services">دعاوی املاک</a>
-          <a href="#services">دعاوی خانواده</a>
-          <a href="#services">دعاوی کیفری</a>
-          <a href="#services">حقوق تجاری</a>
-        </div>
-      </div>
-
-      <div class="item">خدمات آنلاین ▾
-        <div class="dropdown">
-          <a href="#reserve">رزرو نوبت آنلاین</a>
-          <a href="#petition">لایحه‌نویسی دفاعی</a>
-          <a href="#contact">ارسال مدارک</a>
-        </div>
-      </div>
-
-      <a class="item" href="#articles">مجلات حقوقی و دانستنی‌ها</a>
-      <a class="item" href="#media">گالری و رسانه</a>
-      <a class="item" href="#contact">تماس با ما</a>
+      <a href="#">صفحه اصلی</a>
+      <a href="#about">درباره وکیل</a>
+      <a href="#services">دعاوی و تخصص‌ها</a>
+      <a href="#online">خدمات آنلاین</a>
+      <a href="#articles">مجلات حقوقی و دانستنی‌ها</a>
+      <a href="#media">گالری و رسانه</a>
+      <a href="#contact">تماس با ما</a>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero-wrap">
-      <img class="hero" src="./hero.jpg" alt="تصویر اصلی دفتر حقوقی">
-
+    <section class="hero">
+      <img src="./hero.jpg" alt="دفتر وکالت حسن رمضانی خادر" />
       <div class="hero-text">
         <h1>تعهد به احقاق حق؛ استواری در دفاع</h1>
         <p>حسن رمضانی خادر — وکیل پایه یک دادگستری در دعاوی ملکی، کیفری، خانواده و ارث</p>
       </div>
-
-      <div class="hero-cta">
-        <a href="https://wa.me/989155705979?text=سلام%20برای%20ارسال%20مدارک%20پرونده%20پیام%20دادم" target="_blank">ارسال مدارک پرونده و بررسی اولیه</a>
-        <a href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20مشاوره%20فوری%20پیام%20دادم" target="_blank">رزرو نوبت مشاوره فوری</a>
+      <div class="cta">
+        <a href="https://wa.me/989155705979" target="_blank" rel="noopener">ارسال مدارک پرونده و بررسی اولیه</a>
+        <a href="https://wa.me/989155705979" target="_blank" rel="noopener">رزرو نوبت مشاوره فوری</a>
       </div>
     </section>
 
-    <!-- strip -->
-    <section class="strip-wrap">
-      <div class="strip-head" id="reserve">بخش رزرو نوبت هوشمند</div>
-      <div class="strip">
-        <a class="s-item" href="https://wa.me/989155705979?text=سلام%20برای%20چت%20حقوقی%20پیام%20دادم" target="_blank">
-          <span class="ic">💬</span><b>چت آنلاین و اضطراری با وکیل</b>
-        </a>
-        <a class="s-item" id="petition" href="#">
-          <span class="ic">✍️</span><b>لایحه‌نویسی دفاعی</b>
-        </a>
-        <a class="s-item" href="#">
-          <span class="ic">🧮</span><b>محاسبه‌گر حقوق آنلاین</b>
-        </a>
-        <a class="s-item" href="#">
-          <span class="ic">📝</span><b>عریضه‌نویسی و شکواییه</b>
-        </a>
+    <section class="services" id="services">
+      <div class="services-title">بخش رزرو نوبت هوشمند</div>
+      <div class="sgrid">
+        <a class="sitem" href="https://wa.me/989155705979" target="_blank" rel="noopener"><span class="ic">💬</span><b>چت آنلاین و اضطراری با وکیل</b></a>
+        <a class="sitem" href="#"><span class="ic">✍️</span><b>لایحه‌نویسی دفاعی</b></a>
+        <a class="sitem" href="#"><span class="ic">🧮</span><b>محاسبه‌گر حقوق آنلاین</b></a>
+        <a class="sitem" href="#"><span class="ic">📝</span><b>عریضه‌نویسی و شکواییه</b></a>
       </div>
     </section>
 
-    <!-- footer -->
     <footer class="footer">
       <div class="fgrid">
         <div class="box" id="about">
           <h3>درباره وکیل</h3>
-          <p>حسن رمضانی خادر، وکیل پایه یک دادگستری، با سابقه درخشان در حوزه‌های حقوقی، کیفری، خانواده، ثبتی و قراردادی.</p>
+          <p>حسن رمضانی خادر، وکیل پایه یک دادگستری، فعال در دعاوی حقوقی، کیفری و خانواده.</p>
           <div class="licenses">
-            <div class="lic">جای لوگوی اینماد</div>
-            <div class="lic">جای لوگوی ساماندهی</div>
+            <div class="lic">جای اینماد</div>
+            <div class="lic">جای ساماندهی</div>
           </div>
         </div>
 
-        <div class="box" id="services">
+        <div class="box" id="online">
           <h3>خدمات و لینک‌های سریع</h3>
           <ul>
             <li>خدمات املاک</li>
-            <li>دعاوی ملکی و خانواده</li>
-            <li>دعاوی ثبتی</li>
+            <li>دعاوی کیفری</li>
+            <li>دعاوی خانواده</li>
             <li>تماس و ارتباط</li>
           </ul>
         </div>
@@ -264,12 +144,12 @@
         <div class="box" id="contact">
           <h3>اطلاعات تماس</h3>
           <p>📞 09155705979</p>
-          <p>📍 آدرس دفتر: مشهد، بلوار اندرزگو، 66 قدیمی، کوچه 53</p>
+          <p>📍 مشهد، خیابان عدل خمینی 55</p>
           <div class="chips">
-            <a class="chip gold" href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55" target="_blank">مسیریابی</a>
-            <a class="chip" href="https://wa.me/989155705979" target="_blank">واتساپ</a>
-            <a class="chip" href="https://t.me/" target="_blank">تلگرام</a>
-            <a class="chip" href="https://eitaa.com/Hasanramezani_law" target="_blank">ایتا</a>
+            <a class="chip gold" href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55" target="_blank" rel="noopener">مسیریابی</a>
+            <a class="chip" href="https://eitaa.com/Hasanramezani_law" target="_blank" rel="noopener">ایتا</a>
+            <a class="chip" href="https://t.me/" target="_blank" rel="noopener">تلگرام</a>
+            <a class="chip" href="https://wa.me/989155705979" target="_blank" rel="noopener">واتساپ</a>
           </div>
         </div>
 
@@ -277,19 +157,8 @@
           <iframe loading="lazy" src="https://www.google.com/maps?q=مشهد%20خیابان%20عدل%20خمینی%2055&output=embed"></iframe>
         </div>
       </div>
-
-      <div class="copyright">
-        © حسن رمضانی خادر | وکالت و کارتان را حرفه‌ای ثبت کنید
-      </div>
+      <div class="copy">© حسن رمضانی خادر | وکیل پایه یک دادگستری</div>
     </footer>
   </div>
-
-  <div class="floating">
-    <a href="https://www.instagram.com/" target="_blank">◉</a>
-    <a href="https://t.me/" target="_blank">✈</a>
-    <a class="chat" href="https://wa.me/989155705979" target="_blank">💬</a>
-  </div>
-
-  <a class="book-fixed" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت%20پیام%20دادم" target="_blank">رزرو آنلاین نوبت</a>
 </body>
 </html>
