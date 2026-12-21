@@ -4,34 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>حسن رمضانی خادر | وکیل پایه یک دادگستری</title>
+  <meta name="description" content="وب‌سایت رسمی حسن رمضانی خادر، وکیل پایه یک دادگستری در مشهد" />
+
   <style>
     :root{
-      --bg:#0b1a2a;
-      --card:#10243a;
+      --bg:#0b162a;
+      --panel:#13233c;
+      --panel2:#0f1d33;
       --gold:#d4af37;
-      --text:#f5f7fa;
+      --txt:#f5f7fa;
       --muted:#b6c2cf;
+      --line:rgba(212,175,55,.35);
       --radius:14px;
     }
     *{box-sizing:border-box}
     html,body{margin:0;padding:0}
     body{
+      background:linear-gradient(180deg,#091325,#0b162a);
+      color:var(--txt);
       font-family:Tahoma,sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      line-height:1.7;
     }
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1365px,100%);margin:0 auto}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1379px,100%);margin:0 auto}
 
-    /* ===== HERO ===== */
-    .wrap{
+    .hero-wrap{
       position:relative;
-      width:min(1365px,100vw);
+      width:min(1379px,100vw);
       margin:0 auto;
       line-height:0;
       overflow:hidden;
-      background:#081421;
+      border-bottom:1px solid var(--line);
     }
     .hero{
       width:100%;
@@ -41,15 +43,16 @@
       -webkit-user-drag:none;
     }
 
-    /* هات‌اسپات‌های دسکتاپ */
+    /* ناحیه‌های کلیک روی عکس */
     .hotspot{
       position:absolute;
       display:block;
       border-radius:10px;
-      opacity:0; /* مخفی */
+      opacity:0;
       border:1px dashed transparent;
       background:transparent;
-      transition:opacity .2s ease, background-color .2s ease, border-color .2s ease;
+      transition:.2s ease;
+      z-index:5;
     }
     .hotspot:hover,.hotspot:focus,.hotspot:active{
       opacity:1;
@@ -57,172 +60,190 @@
       background:rgba(212,175,55,.16);
     }
 
-    /* ===== Mobile friendly blocks ===== */
-    .mobile-panel{
-      display:none;
-      padding:14px 12px 90px;
+    .content{
+      padding:24px 12px 88px;
+      background:linear-gradient(180deg,#0e1a31,#0b172e);
     }
-    .mobile-title{
-      font-size:18px;
-      margin:6px 0 10px;
-      color:#fff;
-    }
-    .mobile-sub{
-      font-size:14px;
-      color:var(--muted);
-      margin:0 0 12px;
-    }
-    .mobile-grid{
+    .grid{
       display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:12px;
     }
-    .m-btn{
-      min-height:48px; /* لمس‌پذیر */
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:10px;
-      border-radius:12px;
-      background:var(--card);
-      border:1px solid rgba(212,175,55,.25);
-      font-size:14px;
-      color:#fff;
+    .card{
+      background:linear-gradient(180deg,var(--panel),var(--panel2));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:14px;
+      min-height:170px;
     }
-    .m-btn.primary{
-      background:linear-gradient(180deg,#d8b447,#b99222);
-      color:#111;
-      font-weight:bold;
-      border:none;
+    .card h3{margin:0 0 10px;font-size:18px}
+    .list{margin:0;padding:0;list-style:none}
+    .list li{margin:6px 0;color:var(--muted);font-size:14px}
+    .list li strong{color:#fff}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:40px;padding:8px 12px;border-radius:10px;
+      border:1px solid var(--line);background:#1a2d4b;font-size:14px
+    }
+    .btn-gold{
+      background:linear-gradient(180deg,#f1d878,#d4af37);
+      color:#111;border:none;font-weight:700
+    }
+    .socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+    .licenses{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:8px;margin-top:10px
+    }
+    .license-box{
+      min-height:70px;border:1px dashed rgba(212,175,55,.5);
+      border-radius:10px;display:flex;align-items:center;justify-content:center;
+      text-align:center;font-size:12px;color:#d9e2ef;padding:8px
     }
 
-    /* نوار چسبان پایین موبایل */
-    .sticky-bar{
-      display:none;
-      position:fixed;
-      left:0; right:0; bottom:0;
-      z-index:999;
-      padding:8px;
-      background:rgba(6,14,24,.92);
-      backdrop-filter: blur(6px);
-      border-top:1px solid rgba(255,255,255,.08);
-      gap:8px;
-    }
-    .sticky-bar a{
-      flex:1;
-      min-height:46px;
-      border-radius:10px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:14px;
-      font-weight:bold;
-    }
-    .call{background:#17324e}
-    .wa{background:#1f7a4a}
-    .reserve{background:#c9a12f;color:#111}
+    .mobile-panel,.sticky{display:none}
 
-    /* دسکتاپ: فقط هات‌اسپات */
-    @media (min-width: 901px){
-      .mobile-panel,.sticky-bar{display:none}
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
     }
-
-    /* موبایل/تبلت کوچک: هات‌اسپات خاموش، دکمه‌های بزرگ روشن */
     @media (max-width: 900px){
       .hotspot{display:none}
-      .mobile-panel{display:block}
-      .sticky-bar{display:flex}
-      .hero{max-height:58vh; object-fit:contain; background:#081421}
+      .mobile-panel{
+        display:block;
+        padding:12px;
+        background:linear-gradient(180deg,var(--panel),var(--panel2));
+        border-top:1px solid var(--line);
+        border-bottom:1px solid var(--line);
+      }
+      .mobile-grid{
+        display:grid;grid-template-columns:1fr 1fr;gap:8px
+      }
+      .m-btn{
+        min-height:46px;border-radius:10px;padding:8px;
+        display:flex;align-items:center;justify-content:center;text-align:center;
+        border:1px solid rgba(212,175,55,.25);background:#1a2a44;font-size:14px
+      }
+      .m-btn.primary{
+        background:linear-gradient(180deg,#f1d878,#d4af37);
+        color:#111;border:none;font-weight:700
+      }
+      .sticky{
+        display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;
+        padding:8px;background:rgba(8,15,26,.92);gap:8px;
+        border-top:1px solid rgba(255,255,255,.08)
+      }
+      .sticky a{
+        flex:1;min-height:44px;border-radius:10px;
+        display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px
+      }
+      .s1{background:#17324e}.s2{background:#1f7a4a}.s3{background:#d4af37;color:#111}
     }
   </style>
 </head>
 <body>
 
-  <!-- تصویر -->
-  <div class="wrap">
-    <img class="hero" src="./hero.jpg" alt="وکیل حسن رمضانی خادر" />
+  <!-- تصویر اصلی -->
+  <section class="hero-wrap">
+    <img class="hero" src="./hero.jpg" alt="صفحه نخست وب‌سایت حسن رمضانی خادر" />
 
-    <!-- ====== هات‌اسپات دسکتاپ ====== -->
-    <!-- منوی بالا -->
-    <a class="hotspot" href="https://profitsaghs-lab.github.io/lawyer-mashhad/" title="صفحه اصلی" aria-label="صفحه اصلی"
-       style="top:1.6%; right:31.0%; width:6.8%; height:5.0%"></a>
-    <a class="hotspot" href="#about" title="درباره وکیل" aria-label="درباره وکیل"
-       style="top:1.6%; right:38.2%; width:7.5%; height:5.0%"></a>
-    <a class="hotspot" href="#services" title="دعاوی و تخصص‌ها" aria-label="دعاوی و تخصص‌ها"
-       style="top:1.6%; right:46.0%; width:9.7%; height:5.0%"></a>
-    <a class="hotspot" href="#online-services" title="خدمات آنلاین" aria-label="خدمات آنلاین"
-       style="top:1.6%; right:56.2%; width:8.2%; height:5.0%"></a>
-    <a class="hotspot" href="#articles" title="مجلات حقوقی و دانستنی‌ها" aria-label="مجلات حقوقی و دانستنی‌ها"
-       style="top:1.6%; right:64.9%; width:11.0%; height:5.0%"></a>
-    <a class="hotspot" href="#media" title="گالری و رسانه" aria-label="گالری و رسانه"
-       style="top:1.6%; right:76.4%; width:8.0%; height:5.0%"></a>
-    <a class="hotspot" href="#contact" title="تماس با ما" aria-label="تماس با ما"
-       style="top:1.6%; right:84.9%; width:6.2%; height:5.0%"></a>
+    <!-- بالا چپ -->
+    <a class="hotspot" href="tel:+989155705979" title="تماس سریع"
+       style="left:3.05%; top:2.63%; width:12.90%; height:3.94%"></a>
+    <a class="hotspot" href="https://eitaa.com/Hasanramezani_law" target="_blank" rel="noopener" title="پیام در ایتا"
+       style="left:16.75%; top:2.63%; width:11.09%; height:3.94%"></a>
 
-    <!-- بالا-چپ -->
-    <a class="hotspot" href="tel:+989150750579" title="تماس فوری" aria-label="تماس فوری"
-       style="top:1.8%; left:13.8%; width:12.5%; height:5.3%"></a>
-    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="رزرو آنلاین نوبت" aria-label="رزرو آنلاین نوبت"
-       style="top:1.8%; left:2.8%; width:10.5%; height:5.3%"></a>
+    <!-- بالا راست: لوگو/نام -->
+    <a class="hotspot" href="#about" title="درباره وکیل"
+       style="right:0%; top:0%; width:20.3%; height:10.25%"></a>
 
-    <!-- وسط -->
-    <a class="hotspot"
-       href="https://wa.me/989150750579?text=سلام%20برای%20ارسال%20مدارک%20پرونده%20و%20بررسی%20اولیه%20پیام%20دادم"
-       target="_blank" rel="noopener" title="ارسال مدارک پرونده و بررسی اولیه" aria-label="ارسال مدارک پرونده و بررسی اولیه"
-       style="top:44.2%; right:39.1%; width:17.2%; height:6.8%"></a>
-    <a class="hotspot"
-       href="https://wa.me/989150750579?text=سلام%20برای%20رزرو%20نوبت%20مشاوره%20فوری%20پیام%20دادم"
-       target="_blank" rel="noopener" title="رزرو نوبت مشاوره فوری" aria-label="رزرو نوبت مشاوره فوری"
-       style="top:44.2%; right:56.7%; width:13.0%; height:6.8%"></a>
+    <!-- پنل 4 آیکون وسط -->
+    <a class="hotspot" href="#consult" title="مشاوره آنلاین"
+       style="left:20.30%; top:61.50%; width:16.80%; height:13.40%"></a>
+    <a class="hotspot" href="#petition" title="تنظیم لایحه و دادخواست"
+       style="left:37.10%; top:61.50%; width:16.00%; height:13.40%"></a>
+    <a class="hotspot" href="#calculator" title="محاسبه‌گر حقوقی"
+       style="left:53.10%; top:61.50%; width:16.00%; height:13.40%"></a>
+    <a class="hotspot" href="#contracts" title="قرارداد و پیگیری"
+       style="left:69.10%; top:61.50%; width:16.00%; height:13.40%"></a>
 
-    <!-- پایین -->
-    <a class="hotspot" href="#petition" title="عریضه‌نویسی و شکواییه" aria-label="عریضه‌نویسی و شکواییه"
-       style="top:71.2%; right:25.9%; width:16.0%; height:8.9%"></a>
-    <a class="hotspot" href="#calculator" title="محاسبه‌گر حقوق آنلاین" aria-label="محاسبه‌گر حقوق آنلاین"
-       style="top:71.2%; right:42.2%; width:16.0%; height:8.9%"></a>
-    <a class="hotspot" href="#defense" title="لایحه‌نویسی دفاعی" aria-label="لایحه‌نویسی دفاعی"
-       style="top:71.2%; right:58.5%; width:16.0%; height:8.9%"></a>
-    <a class="hotspot" href="https://wa.me/989150750579" target="_blank" rel="noopener" title="چت آنلاین و اضطراری با وکیل" aria-label="چت آنلاین و اضطراری با وکیل"
-       style="top:71.2%; right:74.8%; width:20.0%; height:8.9%"></a>
-  </div>
+    <!-- پایین چپ -->
+    <a class="hotspot" href="#licenses" title="نمادها و مجوزها"
+       style="left:1.00%; top:93.80%; width:9.30%; height:4.40%"></a>
 
-  <!-- ====== نسخه موبایل (User-Friendly) ====== -->
-  <section class="container mobile-panel">
-    <h2 class="mobile-title">دسترسی سریع</h2>
-    <p class="mobile-sub">برای راحتی در موبایل، روی دکمه‌های زیر بزنید:</p>
+    <!-- پایین راست -->
+    <a class="hotspot" href="https://www.instagram.com/" target="_blank" rel="noopener" title="اینستاگرام"
+       style="right:5.20%; top:93.70%; width:2.30%; height:4.60%"></a>
+    <a class="hotspot" href="https://t.me/" target="_blank" rel="noopener" title="تلگرام"
+       style="right:2.65%; top:93.70%; width:2.30%; height:4.60%"></a>
+    <a class="hotspot" href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55" target="_blank" rel="noopener" title="مسیریابی"
+       style="right:0.10%; top:93.70%; width:3.50%; height:5.20%"></a>
+  </section>
 
+  <!-- موبایل -->
+  <section class="mobile-panel container">
     <div class="mobile-grid">
-      <a class="m-btn primary" href="tel:+989150750579">📞 تماس فوری</a>
-      <a class="m-btn primary" href="https://wa.me/989150750579" target="_blank" rel="noopener">💬 واتساپ</a>
-
-      <a class="m-btn" href="#about">درباره وکیل</a>
-      <a class="m-btn" href="#services">دعاوی و تخصص‌ها</a>
-
-      <a class="m-btn" href="#online-services">خدمات آنلاین</a>
-      <a class="m-btn" href="#articles">مجلات حقوقی</a>
-
-      <a class="m-btn" href="#media">گالری و رسانه</a>
+      <a class="m-btn primary" href="tel:+989155705979">📞 تماس فوری</a>
+      <a class="m-btn primary" href="https://eitaa.com/Hasanramezani_law" target="_blank" rel="noopener">💬 ایتا</a>
+      <a class="m-btn" href="#consult">مشاوره آنلاین</a>
+      <a class="m-btn" href="#petition">تنظیم لایحه</a>
+      <a class="m-btn" href="#calculator">محاسبه‌گر حقوقی</a>
+      <a class="m-btn" href="#contracts">قرارداد و پیگیری</a>
+      <a class="m-btn" href="#licenses">نمادها و مجوزها</a>
       <a class="m-btn" href="#contact">تماس با ما</a>
     </div>
   </section>
 
-  <nav class="sticky-bar">
-    <a class="call" href="tel:+989150750579">تماس</a>
-    <a class="wa" href="https://wa.me/989150750579" target="_blank" rel="noopener">واتساپ</a>
-    <a class="reserve" href="https://wa.me/989150750579?text=سلام%20برای%20رزرو%20نوبت%20پیام%20دادم" target="_blank" rel="noopener">رزرو</a>
-  </nav>
+  <!-- محتوای قابل ویرایش -->
+  <section class="content">
+    <div class="container grid">
+      <article class="card" id="about">
+        <h3>درباره وکیل</h3>
+        <ul class="list">
+          <li><strong>نام:</strong> حسن رمضانی خادر</li>
+          <li><strong>سمت:</strong> وکیل پایه یک دادگستری</li>
+          <li><strong>تخصص:</strong> دعاوی کیفری، حقوقی، خانواده</li>
+          <li><strong>آیدی ایتا:</strong> @Hasanramezani_law</li>
+        </ul>
+      </article>
 
-  <!-- مقصدهای داخلی -->
-  <section id="about"></section>
-  <section id="services"></section>
-  <section id="online-services"></section>
-  <section id="articles"></section>
-  <section id="media"></section>
-  <section id="contact"></section>
-  <section id="petition"></section>
-  <section id="calculator"></section>
-  <section id="defense"></section>
+      <article class="card" id="contact">
+        <h3>تماس با ما</h3>
+        <ul class="list">
+          <li><strong>تلفن:</strong> <a href="tel:+989155705979">09155705979</a></li>
+          <li><strong>آدرس:</strong> مشهد، خیابان عدل خمینی 55</li>
+        </ul>
+        <div class="socials">
+          <a class="btn" href="https://eitaa.com/Hasanramezani_law" target="_blank">ایتا</a>
+          <a class="btn" href="https://t.me/" target="_blank">تلگرام</a>
+          <a class="btn" href="https://wa.me/989155705979" target="_blank">واتساپ</a>
+          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55" target="_blank">مسیریابی</a>
+        </div>
+      </article>
+
+      <article class="card" id="licenses">
+        <h3>خدمات و مجوزها</h3>
+        <ul class="list">
+          <li id="consult"><strong>مشاوره آنلاین:</strong> تعیین وقت و پاسخ اولیه</li>
+          <li id="petition"><strong>تنظیم لایحه و دادخواست:</strong> نگارش حرفه‌ای متون حقوقی</li>
+          <li id="calculator"><strong>محاسبه‌گر حقوقی:</strong> برآورد هزینه و زمان</li>
+          <li id="contracts"><strong>قرارداد و پیگیری:</strong> ثبت، بررسی و پیگیری پرونده</li>
+        </ul>
+        <div class="licenses">
+          <div class="license-box">جای کد/عکس اینماد</div>
+          <div class="license-box">جای کد/عکس ساماندهی</div>
+          <div class="license-box">جای QR دفتر</div>
+          <div class="license-box">جای نماد اختصاصی</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <nav class="sticky">
+    <a class="s1" href="tel:+989155705979">تماس</a>
+    <a class="s2" href="https://eitaa.com/Hasanramezani_law" target="_blank">ایتا</a>
+    <a class="s3" href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55" target="_blank">مسیریابی</a>
+  </nav>
 
 </body>
 </html>
