@@ -1,181 +1,196 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وب‌سایت حقوقی - هات‌اسپات پیکسلی</title>
-  <meta name="description" content="نسخه مبتنی بر تصویر مرجع با لینک‌دهی پیکسلی دقیق" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حسن رمضانی خادر | وکیل پایه یک دادگستری</title>
   <style>
     :root{
-      --maxw: 736px; /* مبنای تصویر شما */
-      --focus: rgba(255, 215, 64, .35);
-      --focus-border: rgba(255, 215, 64, .9);
+      --bg:#061a35;
+      --debug-fill: rgba(0,255,255,.14);
+      --debug-stroke: rgba(0,255,255,.9);
+      --hover-fill: rgba(255,215,0,.18);
+      --hover-stroke: rgba(255,215,0,.9);
     }
+
     *{box-sizing:border-box}
-    body{
-      margin:0;
-      background:#081a33;
-      font-family:Tahoma, sans-serif;
-      color:#fff;
+    html,body{margin:0;background:var(--bg)}
+    body{font-family:Tahoma,sans-serif}
+
+    /* تمام عرض + ریسپانسیو */
+    .page{
+      width:100%;
+      min-height:100vh;
       display:flex;
       justify-content:center;
-      padding:16px;
+      align-items:flex-start;
+      padding:0;
     }
-    .stage{
-      width:min(100%, var(--maxw));
-    }
-    .canvas{
+
+    .artboard{
       position:relative;
       width:100%;
+      max-width:1366px; /* اگر خواستی بیشتر/کمتر کن */
+      margin:0 auto;
       line-height:0;
-      border-radius:10px;
-      overflow:hidden;
-      box-shadow:0 10px 28px rgba(0,0,0,.35);
     }
-    .canvas img{
+
+    .artboard img{
       width:100%;
       height:auto;
       display:block;
       user-select:none;
       -webkit-user-drag:none;
     }
-    .hotspot{
+
+    .overlay{
       position:absolute;
-      display:block;
-      border:1px solid transparent;
-      border-radius:6px;
-      background:transparent;
-      z-index:5;
-    }
-    .hotspot:hover,
-    .hotspot:focus-visible{
-      background:var(--focus);
-      border-color:var(--focus-border);
-      outline:none;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
     }
 
-    /* حالت دیباگ: ?debug=1 */
-    .debug .hotspot{
-      border-color:rgba(0,255,255,.75);
-      background:rgba(0,255,255,.12);
+    .hs{
+      pointer-events:auto;
+      cursor:pointer;
     }
-    .hint{
-      margin-top:10px;
-      font-size:12px;
-      opacity:.85;
-      text-align:center;
+
+    .hs rect{
+      fill:transparent;
+      stroke:transparent;
+      stroke-width:1;
+      vector-effect:non-scaling-stroke;
+      rx:4; ry:4;
+    }
+
+    .hs:hover rect,
+    .hs:focus-visible rect{
+      fill:var(--hover-fill);
+      stroke:var(--hover-stroke);
+    }
+
+    /* دیباگ: ?debug=1 */
+    .debug .hs rect{
+      fill:var(--debug-fill);
+      stroke:var(--debug-stroke);
     }
   </style>
 </head>
 <body>
-  <main class="stage">
-    <section id="canvas" class="canvas">
-      <img id="hero" src="./mockup-lawyer.png" alt="صفحه اصلی سایت حقوقی" />
-      <!-- هات‌اسپات‌ها با JS ساخته می‌شوند -->
+  <main class="page">
+    <!-- مبنای مختصات: 768x768 (مطابق موکاپ) -->
+    <section id="board" class="artboard" aria-label="صفحه اصلی سایت">
+      <img src="./mockup-lawyer.png" alt="موکاپ صفحه اول سایت حقوقی" />
+
+      <svg class="overlay" viewBox="0 0 768 768" preserveAspectRatio="none" aria-hidden="true">
+        <!-- ======= هدر (بدون تداخل) ======= -->
+        <a class="hs" xlink:href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین نوبت">
+          <rect x="12" y="12" width="112" height="38"></rect>
+        </a>
+
+        <a class="hs" xlink:href="tel:+989155705979" aria-label="تماس فوری">
+          <rect x="128" y="12" width="95" height="38"></rect>
+        </a>
+
+        <a class="hs" xlink:href="#home" aria-label="صفحه اصلی">
+          <rect x="448" y="16" width="54" height="24"></rect>
+        </a>
+        <a class="hs" xlink:href="#specialties" aria-label="دعاوی و تخصص‌ها">
+          <rect x="390" y="16" width="56" height="24"></rect>
+        </a>
+        <a class="hs" xlink:href="#services" aria-label="خدمات آنلاین">
+          <rect x="337" y="16" width="50" height="24"></rect>
+        </a>
+        <a class="hs" xlink:href="#articles" aria-label="مقالات حقوقی">
+          <rect x="286" y="16" width="48" height="24"></rect>
+        </a>
+        <a class="hs" xlink:href="#gallery" aria-label="گالری و رسانه">
+          <rect x="237" y="16" width="46" height="24"></rect>
+        </a>
+        <a class="hs" xlink:href="#contact" aria-label="تماس با ما">
+          <rect x="191" y="16" width="44" height="24"></rect>
+        </a>
+
+        <!-- برند -->
+        <a class="hs" xlink:href="#about" aria-label="حسن رمضانی خادر">
+          <rect x="610" y="8" width="146" height="46"></rect>
+        </a>
+
+        <!-- ======= هیرو ======= -->
+        <a class="hs" xlink:href="#about" aria-label="تیتر اصلی">
+          <rect x="150" y="152" width="340" height="46"></rect>
+        </a>
+        <a class="hs" xlink:href="#specialties" aria-label="زیرتیتر">
+          <rect x="171" y="203" width="318" height="20"></rect>
+        </a>
+
+        <a class="hs" xlink:href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20مشاوره%20فوری" target="_blank" rel="noopener" aria-label="رزرو نوبت مشاوره فوری">
+          <rect x="150" y="250" width="140" height="32"></rect>
+        </a>
+        <a class="hs" xlink:href="https://wa.me/989155705979?text=سلام%20برای%20ارسال%20مدارک%20پرونده" target="_blank" rel="noopener" aria-label="ارسال مدارک پرونده و بررسی اولیه">
+          <rect x="302" y="250" width="161" height="32"></rect>
+        </a>
+
+        <!-- ======= باکس 4تایی (فاصله‌دار و بدون هم‌پوشانی) ======= -->
+        <a class="hs" xlink:href="#complaint" aria-label="شکواییه">
+          <rect x="558" y="404" width="174" height="80"></rect>
+        </a>
+        <a class="hs" xlink:href="#calculator" aria-label="محاسبه‌گر حقوقی آنلاین">
+          <rect x="386" y="404" width="168" height="80"></rect>
+        </a>
+        <a class="hs" xlink:href="#petition" aria-label="لایحه‌نویسی دفاعی">
+          <rect x="214" y="404" width="168" height="80"></rect>
+        </a>
+        <a class="hs" xlink:href="https://wa.me/989155705979?text=سلام%20چت%20آنلاین%20اضطراری%20با%20وکیل" target="_blank" rel="noopener" aria-label="چت آنلاین و اضطراری با وکیل">
+          <rect x="42" y="404" width="168" height="80"></rect>
+        </a>
+
+        <!-- ======= فوتر ======= -->
+        <a class="hs" xlink:href="#contact" aria-label="اطلاعات تماس">
+          <rect x="394" y="530" width="165" height="140"></rect>
+        </a>
+        <a class="hs" xlink:href="#services" aria-label="خدمات و لینک‌های سریع">
+          <rect x="225" y="530" width="165" height="140"></rect>
+        </a>
+        <a class="hs" xlink:href="#about" aria-label="درباره وکیل">
+          <rect x="42" y="530" width="179" height="140"></rect>
+        </a>
+
+        <a class="hs" xlink:href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+امام+خمینی+55" target="_blank" rel="noopener" aria-label="نقشه گوگل">
+          <rect x="563" y="530" width="161" height="140"></rect>
+        </a>
+
+        <a class="hs" xlink:href="tel:+989155705979" aria-label="شماره تماس 09155705979">
+          <rect x="432" y="568" width="116" height="30"></rect>
+        </a>
+
+        <!-- پایین -->
+        <a class="hs" xlink:href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین نوبت پایین">
+          <rect x="12" y="690" width="132" height="50"></rect>
+        </a>
+
+        <a class="hs" xlink:href="https://trustseal.enamad.ir/" target="_blank" rel="noopener" aria-label="اینماد">
+          <rect x="152" y="690" width="124" height="50"></rect>
+        </a>
+
+        <a class="hs" xlink:href="https://logo.samandehi.ir/" target="_blank" rel="noopener" aria-label="ساماندهی">
+          <rect x="282" y="690" width="126" height="50"></rect>
+        </a>
+
+        <a class="hs" xlink:href="https://wa.me/989155705979" target="_blank" rel="noopener" aria-label="چت آنلاین پایین راست">
+          <rect x="680" y="690" width="76" height="50"></rect>
+        </a>
+      </svg>
     </section>
-    <div class="hint">
-      برای نمایش کادرهای لینک: <b>?debug=1</b> را انتهای URL اضافه کن.
-    </div>
   </main>
 
   <script>
-    // مبنای مختصات: تصویر مرجع 736x736
-    const BASE_W = 736, BASE_H = 736;
-
-    // x1,y1,x2,y2 => پیکسلی روی تصویر مرجع
-    // حاشیه‌ها با منطق "کمی بالاتر/پایین‌تر/چپ‌تر/راست‌تر از اثر حروف" در نظر گرفته شده
-    const HOTSPOTS = [
-      // ===== هدر بالا =====
-      { id:'reserve_top', label:'رزرو آنلاین نوبت', x1:12,  y1:19,  x2:125, y2:53, href:'https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت' },
-      { id:'phone_top',   label:'تماس فوری',         x1:129, y1:19,  x2:271, y2:53, href:'tel:+989155705979' },
-
-      { id:'home_menu',   label:'صفحه اصلی',          x1:470, y1:20,  x2:521, y2:48, href:'#' },
-      { id:'lawsuit_menu',label:'دعاوی و تخصص‌ها',    x1:396, y1:20,  x2:468, y2:48, href:'#services' },
-      { id:'online_menu', label:'خدمات آنلاین',       x1:333, y1:20,  x2:394, y2:48, href:'#online' },
-      { id:'article_menu',label:'مقالات حقوقی',       x1:267, y1:20,  x2:331, y2:48, href:'#articles' },
-      { id:'gallery_menu',label:'گالری و رسانه',      x1:208, y1:20,  x2:265, y2:48, href:'#media' },
-      { id:'contact_menu',label:'تماس با ما',         x1:160, y1:20,  x2:206, y2:48, href:'#contact' },
-
-      { id:'brand_name',  label:'برند/لوگو',          x1:568, y1:8,   x2:730, y2:58, href:'#about' },
-
-      // ===== هیرو =====
-      { id:'hero_title',  label:'تیتر اصلی',          x1:152, y1:172, x2:457, y2:226, href:'#about' },
-      { id:'hero_sub',    label:'زیرتیتر',            x1:182, y1:228, x2:489, y2:250, href:'#services' },
-
-      { id:'cta_docs',    label:'ارسال مدارک',        x1:342, y1:258, x2:477, y2:293, href:'https://wa.me/989155705979?text=سلام%20برای%20ارسال%20مدارک' },
-      { id:'cta_consult', label:'رزرو نوبت فوری',     x1:146, y1:258, x2:331, y2:293, href:'https://wa.me/989155705979?text=سلام%20برای%20رزرو%20مشاوره%20فوری' },
-
-      // ===== پنل 4 تایی =====
-      { id:'svc_chat',    label:'چت آنلاین و اضطراری',x1:45,  y1:404, x2:200, y2:470, href:'https://wa.me/989155705979' },
-      { id:'svc_layehe',  label:'لایحه‌نویسی دفاعی',  x1:204, y1:404, x2:373, y2:470, href:'#petition' },
-      { id:'svc_calc',    label:'محاسبه‌گر حقوقی',     x1:379, y1:404, x2:546, y2:470, href:'#calculator' },
-      { id:'svc_shekayat',label:'شکایت',              x1:552, y1:404, x2:690, y2:470, href:'#complaint' },
-
-      // ===== فوتر =====
-      { id:'about_col',   label:'درباره وکیل',         x1:40,  y1:538, x2:219, y2:665, href:'#about' },
-      { id:'quick_col',   label:'خدمات و لینک‌های سریع',x1:230, y1:538, x2:397, y2:665, href:'#services' },
-      { id:'contact_col', label:'اطلاعات تماس',         x1:407, y1:538, x2:556, y2:665, href:'#contact' },
-      { id:'map_col',     label:'نقشه گوگل',            x1:560, y1:538, x2:720, y2:665, href:'https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55' },
-
-      { id:'phone_footer',label:'شماره تماس فوتر',      x1:438, y1:571, x2:527, y2:603, href:'tel:+989155705979' },
-
-      // نمادها پایین
-      { id:'reserve_bottom', label:'رزرو آنلاین نوبت پایین', x1:15,  y1:683, x2:145, y2:731, href:'https://wa.me/989155705979?text=سلام%20رزرو%20نوبت' },
-      { id:'enamad',         label:'اینماد',                x1:153, y1:683, x2:278, y2:731, href:'https://trustseal.enamad.ir/' },
-      { id:'samandehi',      label:'ساماندهی',              x1:283, y1:683, x2:409, y2:731, href:'https://logo.samandehi.ir/' },
-
-      { id:'chat_bottom',    label:'چت آنلاین پایین راست',  x1:645, y1:684, x2:722, y2:731, href:'https://wa.me/989155705979' }
-    ];
-
-    const canvas = document.getElementById('canvas');
-    const img = document.getElementById('hero');
-
-    if (new URLSearchParams(location.search).get('debug') === '1') {
-      document.documentElement.classList.add('debug');
+    // دیباگ باکس‌ها: ?debug=1
+    const params = new URLSearchParams(location.search);
+    if (params.get("debug") === "1") {
+      document.documentElement.classList.add("debug");
     }
-
-    function drawHotspots() {
-      // پاکسازی قبلی
-      canvas.querySelectorAll('.hotspot').forEach(el => el.remove());
-
-      const rect = img.getBoundingClientRect();
-      const scaleX = rect.width / BASE_W;
-      const scaleY = rect.height / BASE_H;
-
-      HOTSPOTS.forEach(h => {
-        const a = document.createElement('a');
-        a.className = 'hotspot';
-        a.href = h.href;
-        a.title = h.label;
-        a.setAttribute('aria-label', h.label);
-
-        // لینک خارجی در تب جدید
-        if (/^https?:\/\//i.test(h.href)) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-
-        const left = h.x1 * scaleX;
-        const top = h.y1 * scaleY;
-        const width = (h.x2 - h.x1) * scaleX;
-        const height = (h.y2 - h.y1) * scaleY;
-
-        a.style.left = `${left}px`;
-        a.style.top = `${top}px`;
-        a.style.width = `${width}px`;
-        a.style.height = `${height}px`;
-
-        canvas.appendChild(a);
-      });
-    }
-
-    function init() {
-      drawHotspots();
-      window.addEventListener('resize', drawHotspots);
-    }
-
-    if (img.complete) init();
-    else img.addEventListener('load', init);
   </script>
 </body>
 </html>
