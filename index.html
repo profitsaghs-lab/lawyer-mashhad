@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Hotspots by Red Boxes</title>
   <style>
     :root{
@@ -12,23 +12,36 @@
       --dbg-fill:rgba(0,255,255,.14);
       --dbg-stroke:rgba(0,255,255,.95);
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;background:var(--bg)}
-    body{font-family:Tahoma,sans-serif}
 
-    .wrap{
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
       width:100%;
-      max-width:768px;      /* مبنای اصلی مختصات */
-      margin:0 auto;
+      background:var(--bg);
+      overflow-x:hidden;
+    }
+    body{
+      font-family:Tahoma,sans-serif;
+      -webkit-text-size-adjust:100%;
+      text-size-adjust:100%;
+    }
+
+    /* تمام‌عرض روی همه دستگاه‌ها */
+    .wrap{
+      width:100vw;
+      max-width:none;      /* قبلاً 768 بود؛ برای فول‌اسکرین حذف شد */
+      margin:0;
       position:relative;
       line-height:0;
     }
+
     .wrap img{
       width:100%;
       height:auto;
       display:block;
       user-select:none;
       -webkit-user-drag:none;
+      pointer-events:none; /* کلیک فقط روی نواحی SVG */
     }
 
     .overlay{
