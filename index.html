@@ -1,164 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حسن رمضانی خادر | وکیل پایه یک دادگستری</title>
+  <title>وب‌سایت حقوقی - هات‌اسپات پیکسلی</title>
+  <meta name="description" content="نسخه مبتنی بر تصویر مرجع با لینک‌دهی پیکسلی دقیق" />
   <style>
     :root{
-      --bg:#0b1830;
-      --nav:#0a1730;
-      --card:#12243d;
-      --line:rgba(212,175,55,.45);
-      --gold1:#f3dc88;
-      --gold2:#d4af37;
-      --txt:#f5f7fa;
+      --maxw: 736px; /* مبنای تصویر شما */
+      --focus: rgba(255, 215, 64, .35);
+      --focus-border: rgba(255, 215, 64, .9);
     }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,sans-serif}
-    a{text-decoration:none;color:inherit}
-    .wrap{max-width:1366px;margin:0 auto;background:#0a1730}
+    body{
+      margin:0;
+      background:#081a33;
+      font-family:Tahoma, sans-serif;
+      color:#fff;
+      display:flex;
+      justify-content:center;
+      padding:16px;
+    }
+    .stage{
+      width:min(100%, var(--maxw));
+    }
+    .canvas{
+      position:relative;
+      width:100%;
+      line-height:0;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+    .canvas img{
+      width:100%;
+      height:auto;
+      display:block;
+      user-select:none;
+      -webkit-user-drag:none;
+    }
+    .hotspot{
+      position:absolute;
+      display:block;
+      border:1px solid transparent;
+      border-radius:6px;
+      background:transparent;
+      z-index:5;
+    }
+    .hotspot:hover,
+    .hotspot:focus-visible{
+      background:var(--focus);
+      border-color:var(--focus-border);
+      outline:none;
+    }
 
-    .top{height:78px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:var(--nav);border-bottom:1px solid var(--line)}
-    .left{display:flex;gap:10px}
-    .btn{height:38px;padding:0 14px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.22)}
-    .btn.gold{background:linear-gradient(90deg,#b89023,var(--gold1),#b89023);color:#111}
-    .btn.blue{background:#1f4f88}
-    .brand{display:flex;align-items:center;gap:10px}
-    .logo{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
-    .brand b{font-size:18px}
-    .brand small{font-size:12px;color:#d7e2ef}
-
-    .menu{height:44px;display:flex;gap:18px;align-items:center;justify-content:center;background:#0c1a33;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
-
-    .hero{position:relative;line-height:0}
-    .hero img{width:100%;display:block}
-    .hero-text{position:absolute;top:34%;left:12%;right:12%;text-align:center;line-height:1.8}
-    .hero-text h1{margin:0;font-size:54px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-    .hero-text p{margin:0;font-size:26px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-
-    .cta{position:absolute;top:56%;left:50%;transform:translateX(-50%);display:flex;gap:12px}
-    .cta a{min-width:295px;height:50px;border-radius:11px;border:1px solid #9f8023;background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#111;font-size:27px;font-weight:800;display:flex;align-items:center;justify-content:center}
-
-    .services{width:min(1120px,94%);margin:-6px auto 0;background:linear-gradient(180deg,#1a2b45,#13233d);border:1px solid var(--line);border-radius:16px;padding:14px 10px;position:relative}
-    .services-title{position:absolute;top:-30px;right:14px;background:linear-gradient(180deg,#1a2b45,#13233d);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:7px 14px;font-weight:700}
-    .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-    .sitem{padding:8px 10px;text-align:center;border-left:1px solid rgba(255,255,255,.08)}
-    .sitem:last-child{border-left:none}
-    .sitem .ic{font-size:22px;color:#f2d46f}
-    .sitem b{display:block;margin-top:6px;font-size:28px}
-
-    .footer{margin-top:10px;border-top:1px solid var(--line);padding:12px 8px;background:radial-gradient(ellipse at top,#0f2142,#0a1732 60%)}
-    .fgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:10px}
-    .box{border:1px solid var(--line);border-radius:11px;background:rgba(10,25,49,.55);padding:10px}
-    .box h3{margin:0 0 8px;font-size:30px}
-    .box p,.box li{margin:3px 0;font-size:22px;color:#dbe6f2}
-    .box ul{margin:0;padding-right:18px}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .chip{padding:6px 12px;border-radius:9px;background:#173a63;border:1px solid var(--line);font-size:18px}
-    .chip.gold{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#111;border:none}
-    .licenses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-    .lic{min-height:56px;border:1px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
-    .map iframe{width:100%;height:170px;border:0;border-radius:9px}
-    .copy{text-align:center;font-size:16px;color:#c7d7ea;margin-top:8px}
-
-    @media (max-width:980px){
-      .menu{display:none}
-      .hero-text,.cta{display:none}
-      .sgrid{grid-template-columns:1fr 1fr}
-      .fgrid{grid-template-columns:1fr}
-      .box h3{font-size:22px}
-      .box p,.box li,.chip,.lic{font-size:15px}
+    /* حالت دیباگ: ?debug=1 */
+    .debug .hotspot{
+      border-color:rgba(0,255,255,.75);
+      background:rgba(0,255,255,.12);
+    }
+    .hint{
+      margin-top:10px;
+      font-size:12px;
+      opacity:.85;
+      text-align:center;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <div class="left">
-        <a class="btn gold" href="https://wa.me/989155705979" target="_blank" rel="noopener">رزرو آنلاین نوبت</a>
-        <a class="btn blue" href="tel:+989155705979">تماس فوری: 09155705979</a>
-      </div>
-      <div class="brand">
-        <div>
-          <b>حسن رمضانی خادر</b><br>
-          <small>وکیل پایه یک دادگستری و مشاور حقوقی</small>
-        </div>
-        <div class="logo">⚖️</div>
-      </div>
-    </header>
-
-    <nav class="menu">
-      <a href="#">صفحه اصلی</a>
-      <a href="#about">درباره وکیل</a>
-      <a href="#services">دعاوی و تخصص‌ها</a>
-      <a href="#online">خدمات آنلاین</a>
-      <a href="#articles">مجلات حقوقی و دانستنی‌ها</a>
-      <a href="#media">گالری و رسانه</a>
-      <a href="#contact">تماس با ما</a>
-    </nav>
-
-    <section class="hero">
-      <img src="./hero.jpg" alt="دفتر وکالت حسن رمضانی خادر" />
-      <div class="hero-text">
-        <h1>تعهد به احقاق حق؛ استواری در دفاع</h1>
-        <p>حسن رمضانی خادر — وکیل پایه یک دادگستری در دعاوی ملکی، کیفری، خانواده و ارث</p>
-      </div>
-      <div class="cta">
-        <a href="https://wa.me/989155705979" target="_blank" rel="noopener">ارسال مدارک پرونده و بررسی اولیه</a>
-        <a href="https://wa.me/989155705979" target="_blank" rel="noopener">رزرو نوبت مشاوره فوری</a>
-      </div>
+  <main class="stage">
+    <section id="canvas" class="canvas">
+      <img id="hero" src="./mockup-lawyer.png" alt="صفحه اصلی سایت حقوقی" />
+      <!-- هات‌اسپات‌ها با JS ساخته می‌شوند -->
     </section>
+    <div class="hint">
+      برای نمایش کادرهای لینک: <b>?debug=1</b> را انتهای URL اضافه کن.
+    </div>
+  </main>
 
-    <section class="services" id="services">
-      <div class="services-title">بخش رزرو نوبت هوشمند</div>
-      <div class="sgrid">
-        <a class="sitem" href="https://wa.me/989155705979" target="_blank" rel="noopener"><span class="ic">💬</span><b>چت آنلاین و اضطراری با وکیل</b></a>
-        <a class="sitem" href="#"><span class="ic">✍️</span><b>لایحه‌نویسی دفاعی</b></a>
-        <a class="sitem" href="#"><span class="ic">🧮</span><b>محاسبه‌گر حقوق آنلاین</b></a>
-        <a class="sitem" href="#"><span class="ic">📝</span><b>عریضه‌نویسی و شکواییه</b></a>
-      </div>
-    </section>
+  <script>
+    // مبنای مختصات: تصویر مرجع 736x736
+    const BASE_W = 736, BASE_H = 736;
 
-    <footer class="footer">
-      <div class="fgrid">
-        <div class="box" id="about">
-          <h3>درباره وکیل</h3>
-          <p>حسن رمضانی خادر، وکیل پایه یک دادگستری، فعال در دعاوی حقوقی، کیفری و خانواده.</p>
-          <div class="licenses">
-            <div class="lic">جای اینماد</div>
-            <div class="lic">جای ساماندهی</div>
-          </div>
-        </div>
+    // x1,y1,x2,y2 => پیکسلی روی تصویر مرجع
+    // حاشیه‌ها با منطق "کمی بالاتر/پایین‌تر/چپ‌تر/راست‌تر از اثر حروف" در نظر گرفته شده
+    const HOTSPOTS = [
+      // ===== هدر بالا =====
+      { id:'reserve_top', label:'رزرو آنلاین نوبت', x1:12,  y1:19,  x2:125, y2:53, href:'https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت' },
+      { id:'phone_top',   label:'تماس فوری',         x1:129, y1:19,  x2:271, y2:53, href:'tel:+989155705979' },
 
-        <div class="box" id="online">
-          <h3>خدمات و لینک‌های سریع</h3>
-          <ul>
-            <li>خدمات املاک</li>
-            <li>دعاوی کیفری</li>
-            <li>دعاوی خانواده</li>
-            <li>تماس و ارتباط</li>
-          </ul>
-        </div>
+      { id:'home_menu',   label:'صفحه اصلی',          x1:470, y1:20,  x2:521, y2:48, href:'#' },
+      { id:'lawsuit_menu',label:'دعاوی و تخصص‌ها',    x1:396, y1:20,  x2:468, y2:48, href:'#services' },
+      { id:'online_menu', label:'خدمات آنلاین',       x1:333, y1:20,  x2:394, y2:48, href:'#online' },
+      { id:'article_menu',label:'مقالات حقوقی',       x1:267, y1:20,  x2:331, y2:48, href:'#articles' },
+      { id:'gallery_menu',label:'گالری و رسانه',      x1:208, y1:20,  x2:265, y2:48, href:'#media' },
+      { id:'contact_menu',label:'تماس با ما',         x1:160, y1:20,  x2:206, y2:48, href:'#contact' },
 
-        <div class="box" id="contact">
-          <h3>اطلاعات تماس</h3>
-          <p>📞 09155705979</p>
-          <p>📍 مشهد، خیابان عدل خمینی 55</p>
-          <div class="chips">
-            <a class="chip gold" href="https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55" target="_blank" rel="noopener">مسیریابی</a>
-            <a class="chip" href="https://eitaa.com/Hasanramezani_law" target="_blank" rel="noopener">ایتا</a>
-            <a class="chip" href="https://t.me/" target="_blank" rel="noopener">تلگرام</a>
-            <a class="chip" href="https://wa.me/989155705979" target="_blank" rel="noopener">واتساپ</a>
-          </div>
-        </div>
+      { id:'brand_name',  label:'برند/لوگو',          x1:568, y1:8,   x2:730, y2:58, href:'#about' },
 
-        <div class="box map">
-          <iframe loading="lazy" src="https://www.google.com/maps?q=مشهد%20خیابان%20عدل%20خمینی%2055&output=embed"></iframe>
-        </div>
-      </div>
-      <div class="copy">© حسن رمضانی خادر | وکیل پایه یک دادگستری</div>
-    </footer>
-  </div>
+      // ===== هیرو =====
+      { id:'hero_title',  label:'تیتر اصلی',          x1:152, y1:172, x2:457, y2:226, href:'#about' },
+      { id:'hero_sub',    label:'زیرتیتر',            x1:182, y1:228, x2:489, y2:250, href:'#services' },
+
+      { id:'cta_docs',    label:'ارسال مدارک',        x1:342, y1:258, x2:477, y2:293, href:'https://wa.me/989155705979?text=سلام%20برای%20ارسال%20مدارک' },
+      { id:'cta_consult', label:'رزرو نوبت فوری',     x1:146, y1:258, x2:331, y2:293, href:'https://wa.me/989155705979?text=سلام%20برای%20رزرو%20مشاوره%20فوری' },
+
+      // ===== پنل 4 تایی =====
+      { id:'svc_chat',    label:'چت آنلاین و اضطراری',x1:45,  y1:404, x2:200, y2:470, href:'https://wa.me/989155705979' },
+      { id:'svc_layehe',  label:'لایحه‌نویسی دفاعی',  x1:204, y1:404, x2:373, y2:470, href:'#petition' },
+      { id:'svc_calc',    label:'محاسبه‌گر حقوقی',     x1:379, y1:404, x2:546, y2:470, href:'#calculator' },
+      { id:'svc_shekayat',label:'شکایت',              x1:552, y1:404, x2:690, y2:470, href:'#complaint' },
+
+      // ===== فوتر =====
+      { id:'about_col',   label:'درباره وکیل',         x1:40,  y1:538, x2:219, y2:665, href:'#about' },
+      { id:'quick_col',   label:'خدمات و لینک‌های سریع',x1:230, y1:538, x2:397, y2:665, href:'#services' },
+      { id:'contact_col', label:'اطلاعات تماس',         x1:407, y1:538, x2:556, y2:665, href:'#contact' },
+      { id:'map_col',     label:'نقشه گوگل',            x1:560, y1:538, x2:720, y2:665, href:'https://www.google.com/maps/search/?api=1&query=مشهد+خیابان+عدل+خمینی+55' },
+
+      { id:'phone_footer',label:'شماره تماس فوتر',      x1:438, y1:571, x2:527, y2:603, href:'tel:+989155705979' },
+
+      // نمادها پایین
+      { id:'reserve_bottom', label:'رزرو آنلاین نوبت پایین', x1:15,  y1:683, x2:145, y2:731, href:'https://wa.me/989155705979?text=سلام%20رزرو%20نوبت' },
+      { id:'enamad',         label:'اینماد',                x1:153, y1:683, x2:278, y2:731, href:'https://trustseal.enamad.ir/' },
+      { id:'samandehi',      label:'ساماندهی',              x1:283, y1:683, x2:409, y2:731, href:'https://logo.samandehi.ir/' },
+
+      { id:'chat_bottom',    label:'چت آنلاین پایین راست',  x1:645, y1:684, x2:722, y2:731, href:'https://wa.me/989155705979' }
+    ];
+
+    const canvas = document.getElementById('canvas');
+    const img = document.getElementById('hero');
+
+    if (new URLSearchParams(location.search).get('debug') === '1') {
+      document.documentElement.classList.add('debug');
+    }
+
+    function drawHotspots() {
+      // پاکسازی قبلی
+      canvas.querySelectorAll('.hotspot').forEach(el => el.remove());
+
+      const rect = img.getBoundingClientRect();
+      const scaleX = rect.width / BASE_W;
+      const scaleY = rect.height / BASE_H;
+
+      HOTSPOTS.forEach(h => {
+        const a = document.createElement('a');
+        a.className = 'hotspot';
+        a.href = h.href;
+        a.title = h.label;
+        a.setAttribute('aria-label', h.label);
+
+        // لینک خارجی در تب جدید
+        if (/^https?:\/\//i.test(h.href)) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+
+        const left = h.x1 * scaleX;
+        const top = h.y1 * scaleY;
+        const width = (h.x2 - h.x1) * scaleX;
+        const height = (h.y2 - h.y1) * scaleY;
+
+        a.style.left = `${left}px`;
+        a.style.top = `${top}px`;
+        a.style.width = `${width}px`;
+        a.style.height = `${height}px`;
+
+        canvas.appendChild(a);
+      });
+    }
+
+    function init() {
+      drawHotspots();
+      window.addEventListener('resize', drawHotspots);
+    }
+
+    if (img.complete) init();
+    else img.addEventListener('load', init);
+  </script>
 </body>
 </html>
