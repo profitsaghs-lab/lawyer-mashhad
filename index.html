@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Hotspots Responsive Fullscreen</title>
+  <title>Hotspots Responsive (Final)</title>
   <style>
     :root{
       --bg:#071a35;
@@ -12,27 +12,44 @@
       --dbg-fill:rgba(0,255,255,.14);
       --dbg-stroke:rgba(0,255,255,.95);
     }
-
     *{box-sizing:border-box}
     html,body{
       margin:0;
       width:100%;
-      height:100%;
       background:var(--bg);
-      overflow:hidden; /* جلوگیری از فضای خالی پایین */
+      overflow-x:hidden;
+      overflow-y:auto;
       font-family:Tahoma,sans-serif;
       -webkit-text-size-adjust:100%;
       text-size-adjust:100%;
     }
 
-    .stage{
-      width:100vw;
-      height:100dvh; /* بهتر از vh در موبایل */
-      display:block;
-      background:var(--bg);
+    .wrap{
+      width:100%;
+      max-width:100%;
+      margin:0 auto;
+      position:relative;
+      line-height:0;
     }
 
-    .hs{cursor:pointer}
+    .wrap img{
+      width:100%;
+      height:auto;
+      display:block;
+      user-select:none;
+      -webkit-user-drag:none;
+      pointer-events:none;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+
+    .hs{ pointer-events:auto; cursor:pointer; }
     .hs rect{
       fill:transparent;
       stroke:transparent;
@@ -40,6 +57,7 @@
       vector-effect:non-scaling-stroke;
       rx:6; ry:6;
     }
+
     .hs:hover rect,.hs:focus-visible rect{
       fill:var(--hover-fill);
       stroke:var(--hover-stroke);
@@ -53,49 +71,53 @@
   </style>
 </head>
 <body>
+  <main class="wrap">
+    <img src="./mockup-lawyer.png" alt="صفحه اصلی سایت" />
 
-  <!-- برای حذف فضای خالی: slice -->
-  <svg class="stage" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid slice" aria-label="صفحه اصلی سایت">
-    <image href="./mockup-lawyer.png" x="0" y="0" width="768" height="768" preserveAspectRatio="none"></image>
+    <!-- مهم: viewBox مبنای مختصات شما -->
+    <svg class="overlay" viewBox="0 0 768 768" preserveAspectRatio="none" aria-hidden="true">
 
-    <!-- 1) HEADER -->
-    <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین نوبت"><rect x="11" y="21" width="81" height="30"/></a>
-    <a class="hs" href="tel:+989155705979" aria-label="تماس فوری"><rect x="98" y="21" width="108" height="30"/></a>
-    <a class="hs" href="#contact" aria-label="تماس با ما"><rect x="212" y="21" width="40" height="30"/></a>
-    <a class="hs" href="#gallery" aria-label="گالری و رسانه"><rect x="256" y="21" width="47" height="30"/></a>
-    <a class="hs" href="#articles" aria-label="مقالات حقوقی"><rect x="308" y="21" width="47" height="30"/></a>
-    <a class="hs" href="#online" aria-label="خدمات آنلاین"><rect x="362" y="21" width="45" height="30"/></a>
-    <a class="hs" href="#specialties" aria-label="دعاوی و تخصص‌ها"><rect x="410" y="21" width="75" height="30"/></a>
-    <a class="hs" href="#about" aria-label="درباره وکیل"><rect x="490" y="21" width="35" height="30"/></a>
-    <a class="hs" href="#home" aria-label="صفحه اصلی"><rect x="530" y="21" width="44" height="30"/></a>
+      <!-- 1) HEADER -->
+      <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین نوبت"><rect x="11" y="21" width="81" height="30"/></a>
+      <a class="hs" href="tel:+989155705979" aria-label="تماس فوری 09155705979"><rect x="98" y="21" width="108" height="30"/></a>
+      <a class="hs" href="#contact" aria-label="تماس با ما"><rect x="212" y="21" width="40" height="30"/></a>
+      <a class="hs" href="#gallery" aria-label="گالری و رسانه"><rect x="256" y="21" width="47" height="30"/></a>
+      <a class="hs" href="#articles" aria-label="مقالات حقوقی"><rect x="308" y="21" width="47" height="30"/></a>
+      <a class="hs" href="#online" aria-label="خدمات آنلاین"><rect x="362" y="21" width="45" height="30"/></a>
+      <a class="hs" href="#specialties" aria-label="دعاوی و تخصص‌ها"><rect x="410" y="21" width="75" height="30"/></a>
+      <a class="hs" href="#about" aria-label="درباره وکیل"><rect x="490" y="21" width="35" height="30"/></a>
+      <a class="hs" href="#home" aria-label="صفحه اصلی"><rect x="530" y="21" width="44" height="30"/></a>
 
-    <!-- 2) HERO -->
-    <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت%20مشاوره%20فوری" target="_blank" rel="noopener" aria-label="رزرو نوبت مشاوره فوری"><rect x="152" y="252" width="137" height="28"/></a>
-    <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20ارسال%20مدارک%20پرونده%20و%20بررسی%20اولیه" target="_blank" rel="noopener" aria-label="ارسال مدارک پرونده"><rect x="298" y="252" width="165" height="28"/></a>
+      <!-- 2) HERO -->
+      <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20نوبت%20مشاوره%20فوری" target="_blank" rel="noopener" aria-label="رزرو نوبت مشاوره فوری"><rect x="152" y="252" width="137" height="28"/></a>
+      <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20ارسال%20مدارک%20پرونده%20و%20بررسی%20اولیه" target="_blank" rel="noopener" aria-label="ارسال مدارک پرونده و بررسی اولیه"><rect x="298" y="252" width="165" height="28"/></a>
 
-    <!-- 3) SERVICES -->
-    <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20چت%20آنلاین%20اضطراری" target="_blank" rel="noopener" aria-label="چت آنلاین اضطراری"><rect x="38" y="409" width="174" height="94"/></a>
-    <a class="hs" href="#petition" aria-label="لایحه‌نویسی دفاعی"><rect x="218" y="410" width="157" height="94"/></a>
-    <a class="hs" href="#calculator" aria-label="محاسبه‌گر حقوقی"><rect x="381" y="410" width="167" height="94"/></a>
-    <a class="hs" href="#complaint" aria-label="شکواییه"><rect x="556" y="410" width="171" height="94"/></a>
+      <!-- 3) SERVICES -->
+      <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20چت%20آنلاین%20اضطراری" target="_blank" rel="noopener" aria-label="چت آنلاین و اضطراری با وکیل"><rect x="38" y="409" width="174" height="94"/></a>
+      <a class="hs" href="#petition" aria-label="لایحه‌نویسی دفاعی"><rect x="218" y="410" width="157" height="94"/></a>
+      <a class="hs" href="#calculator" aria-label="محاسبه‌گر حقوقی آنلاین"><rect x="381" y="410" width="167" height="94"/></a>
+      <a class="hs" href="#complaint" aria-label="شکواییه"><rect x="556" y="410" width="171" height="94"/></a>
 
-    <!-- 4) FOOTER MID -->
-    <a class="hs" href="#about" aria-label="درباره وکیل"><rect x="40" y="544" width="178" height="105"/></a>
-    <a class="hs" href="#real-estate" aria-label="خدمات املاک"><rect x="320" y="582" width="67" height="15"/></a>
-    <a class="hs" href="#family" aria-label="دعاوی خانواده"><rect x="320" y="607" width="67" height="15"/></a>
-    <a class="hs" href="#criminal" aria-label="دعاوی کیفری"><rect x="320" y="632" width="67" height="15"/></a>
-    <a class="hs" href="tel:+989155705979" aria-label="شماره تماس"><rect x="435" y="579" width="117" height="22"/></a>
-    <a class="hs" href="https://www.google.com/maps/search/?api=1&query=مشهد+امام+خمینی+55" target="_blank" rel="noopener" aria-label="آدرس"><rect x="409" y="607" width="142" height="23"/></a>
-    <a class="hs" href="https://www.google.com/maps/search/?api=1&query=مشهد+امام+خمینی+55" target="_blank" rel="noopener" aria-label="نقشه"><rect x="568" y="531" width="179" height="138"/></a>
+      <!-- 4) FOOTER MID -->
+      <a class="hs" href="#about" aria-label="درباره وکیل"><rect x="40" y="544" width="178" height="105"/></a>
+      <a class="hs" href="#real-estate" aria-label="خدمات املاک"><rect x="320" y="582" width="67" height="15"/></a>
+      <a class="hs" href="#family" aria-label="دعاوی خانواده"><rect x="320" y="607" width="67" height="15"/></a>
+      <a class="hs" href="#criminal" aria-label="دعاوی کیفری"><rect x="320" y="632" width="67" height="15"/></a>
+      <a class="hs" href="tel:+989155705979" aria-label="شماره تماس"><rect x="435" y="579" width="117" height="22"/></a>
+      <a class="hs" href="https://www.google.com/maps/search/?api=1&query=مشهد+امام+خمینی+55" target="_blank" rel="noopener" aria-label="آدرس"><rect x="409" y="607" width="142" height="23"/></a>
+      <a class="hs" href="https://www.google.com/maps/search/?api=1&query=مشهد+امام+خمینی+55" target="_blank" rel="noopener" aria-label="نقشه گوگل"><rect x="568" y="531" width="179" height="138"/></a>
 
-    <!-- 5) BOTTOM -->
-    <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین پایین"><rect x="22" y="704" width="121" height="36"/></a>
-    <a class="hs" href="https://trustseal.enamad.ir/" target="_blank" rel="noopener" aria-label="اینماد"><rect x="156" y="698" width="116" height="53"/></a>
-    <a class="hs" href="https://logo.samandehi.ir/" target="_blank" rel="noopener" aria-label="ساماندهی"><rect x="276" y="697" width="123" height="53"/></a>
-    <a class="hs" href="https://wa.me/989155705979" target="_blank" rel="noopener" aria-label="چت آنلاین"><rect x="643" y="699" width="101" height="45"/></a>
-  </svg>
+      <!-- 5) BOTTOM -->
+      <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین نوبت پایین"><rect x="22" y="704" width="121" height="36"/></a>
+      <a class="hs" href="https://trustseal.enamad.ir/" target="_blank" rel="noopener" aria-label="اینماد"><rect x="156" y="698" width="116" height="53"/></a>
+      <a class="hs" href="https://logo.samandehi.ir/" target="_blank" rel="noopener" aria-label="ساماندهی"><rect x="276" y="697" width="123" height="53"/></a>
+      <a class="hs" href="https://wa.me/989155705979" target="_blank" rel="noopener" aria-label="چت آنلاین"><rect x="643" y="699" width="101" height="45"/></a>
+
+    </svg>
+  </main>
 
   <script>
+    // نمایش کادرها برای تست: ?debug=1
     if (new URLSearchParams(location.search).get('debug') === '1') {
       document.documentElement.classList.add('debug');
     }
