@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Header Hotspots Fix</title>
+  <title>Header Hotspots - دقیق و بدون تداخل</title>
   <style>
     :root{
       --bg:#071a35;
@@ -11,6 +11,8 @@
       --hover-stroke:rgba(255,215,0,.95);
       --dbg-fill:rgba(0,255,255,.13);
       --dbg-stroke:rgba(0,255,255,.95);
+      --cal-fill:rgba(255,0,0,.15);
+      --cal-stroke:rgba(255,0,0,.95);
     }
     *{box-sizing:border-box}
     html,body{margin:0;background:var(--bg)}
@@ -24,15 +26,12 @@
       align-items:flex-start;
       padding:0;
     }
-
     .board{
       position:relative;
       width:100%;
-      max-width:1366px;   /* مبنا مطابق اسکرین‌شات شما */
-      margin:0 auto;
+      max-width:1366px;
       line-height:0;
     }
-
     .board img{
       width:100%;
       height:auto;
@@ -40,108 +39,179 @@
       user-select:none;
       -webkit-user-drag:none;
     }
-
     .overlay{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
+      position:absolute; inset:0; width:100%; height:100%;
       pointer-events:none;
     }
-
-    .hs{
-      pointer-events:auto;
-      cursor:pointer;
-    }
+    .hs{pointer-events:auto; cursor:pointer;}
     .hs rect{
-      fill:transparent;
-      stroke:transparent;
-      stroke-width:1;
-      vector-effect:non-scaling-stroke;
-      rx:8; ry:8;
+      fill:transparent; stroke:transparent; stroke-width:1;
+      vector-effect:non-scaling-stroke; rx:8; ry:8;
     }
-
-    .hs:hover rect,
-    .hs:focus-visible rect{
-      fill:var(--hover-fill);
-      stroke:var(--hover-stroke);
-      outline:none;
+    .hs:hover rect,.hs:focus-visible rect{
+      fill:var(--hover-fill); stroke:var(--hover-stroke); outline:none;
     }
+    .debug .hs rect{ fill:var(--dbg-fill); stroke:var(--dbg-stroke); }
 
-    /* debug mode: ?debug=1 */
-    .debug .hs rect{
-      fill:var(--dbg-fill);
-      stroke:var(--dbg-stroke);
+    /* Calibration UI */
+    .toolbar{
+      position:fixed; left:12px; bottom:12px; z-index:99;
+      background:#0b2345; color:#fff; border:1px solid #1f3c69;
+      border-radius:10px; padding:10px; font-size:12px;
+      display:none; gap:8px; align-items:center; flex-wrap:wrap;
+    }
+    .cal .toolbar{display:flex}
+    .toolbar button,.toolbar input{
+      font:inherit; border-radius:8px; border:1px solid #34598c;
+      background:#102b52; color:#fff; padding:6px 8px;
+    }
+    .cal-rect{
+      fill:var(--cal-fill); stroke:var(--cal-stroke); stroke-width:1;
+      vector-effect:non-scaling-stroke; rx:6; ry:6;
     }
   </style>
 </head>
 <body>
 <main class="page">
-  <section class="board">
-    <!-- نام فایل تصویر -->
-    <img src="./mockup-lawyer.png" alt="صفحه اصلی سایت حقوقی" />
-
-    <!-- مبنای مختصات: 1366x768 -->
-    <svg class="overlay" viewBox="0 0 1366 768" preserveAspectRatio="none" aria-hidden="true">
-
-      <!-- =========================
-           HEADER ONLY (NO OVERLAP)
-           ========================= -->
-
-      <!-- رزرو آنلاین نوبت -->
-      <a class="hs" href="https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت" target="_blank" rel="noopener" aria-label="رزرو آنلاین نوبت">
-        <rect x="34" y="36" width="163" height="58"></rect>
-      </a>
-
-      <!-- تماس فوری: 09155705979 -->
-      <a class="hs" href="tel:+989155705979" aria-label="تماس فوری 09155705979">
-        <rect x="202" y="36" width="188" height="58"></rect>
-      </a>
-
-      <!-- تماس با ما -->
-      <a class="hs" href="#contact" aria-label="تماس با ما">
-        <rect x="395" y="36" width="90" height="58"></rect>
-      </a>
-
-      <!-- گالری و رسانه -->
-      <a class="hs" href="#gallery" aria-label="گالری و رسانه">
-        <rect x="490" y="36" width="118" height="58"></rect>
-      </a>
-
-      <!-- مقالات حقوقی -->
-      <a class="hs" href="#articles" aria-label="مقالات حقوقی">
-        <rect x="613" y="36" width="92" height="58"></rect>
-      </a>
-
-      <!-- خدمات آنلاین -->
-      <a class="hs" href="#online" aria-label="خدمات آنلاین">
-        <rect x="710" y="36" width="104" height="58"></rect>
-      </a>
-
-      <!-- دعاوی و تخصص‌ها -->
-      <a class="hs" href="#specialties" aria-label="دعاوی و تخصص‌ها">
-        <rect x="819" y="36" width="146" height="58"></rect>
-      </a>
-
-      <!-- درباره وکیل -->
-      <a class="hs" href="#about" aria-label="درباره وکیل">
-        <rect x="970" y="36" width="116" height="58"></rect>
-      </a>
-
-      <!-- صفحه اصلی -->
-      <a class="hs" href="#home" aria-label="صفحه اصلی">
-        <rect x="1091" y="36" width="95" height="58"></rect>
-      </a>
-
-      <!-- عمداً برای لوگو/نام سمت راست هات‌اسپات نگذاشتم -->
-    </svg>
+  <section class="board" id="board">
+    <img id="img" src="./mockup-lawyer.png" alt="صفحه اصلی سایت حقوقی" />
+    <svg id="svg" class="overlay" viewBox="0 0 1366 768" preserveAspectRatio="none" aria-hidden="true"></svg>
   </section>
 </main>
 
+<div class="toolbar" id="toolbar">
+  <b>Calibration</b>
+  <span>Drag روی تصویر = ساخت کادر</span>
+  <button id="undoBtn">Undo</button>
+  <button id="exportBtn">Export JSON</button>
+  <button id="copyBtn">Copy JSON</button>
+  <input id="jsonOut" style="min-width:380px" />
+</div>
+
 <script>
-  if (new URLSearchParams(location.search).get('debug') === '1') {
-    document.documentElement.classList.add('debug');
+  // =========================
+  // 1) هدر - نسخه بدون تداخل
+  // =========================
+  // مبنا: viewBox = 1366x768
+  const hotspots = [
+    {id:'reserve', x:26,  y:36, w:168, h:58, href:'https://wa.me/989155705979?text=سلام%20برای%20رزرو%20آنلاین%20نوبت', label:'رزرو آنلاین نوبت'},
+    {id:'phone',   x:202, y:36, w:226, h:58, href:'tel:+989155705979', label:'تماس فوری 09155705979'},
+    {id:'contact', x:436, y:36, w:86,  h:58, href:'#contact', label:'تماس با ما'},
+    {id:'gallery', x:530, y:36, w:138, h:58, href:'#gallery', label:'گالری و رسانه'},
+    {id:'articles',x:676, y:36, w:108, h:58, href:'#articles', label:'مقالات حقوقی'},
+    {id:'online',  x:792, y:36, w:108, h:58, href:'#online', label:'خدمات آنلاین'},
+    {id:'spec',    x:908, y:36, w:180, h:58, href:'#specialties', label:'دعاوی و تخصص‌ها'},
+    {id:'about',   x:1096,y:36, w:96,  h:58, href:'#about', label:'درباره وکیل'},
+    {id:'home',    x:1200,y:36, w:96,  h:58, href:'#home', label:'صفحه اصلی'}
+  ];
+
+  const svg = document.getElementById('svg');
+  const img = document.getElementById('img');
+  const params = new URLSearchParams(location.search);
+  if (params.get('debug') === '1') document.documentElement.classList.add('debug');
+  const calMode = params.get('cal') === '1';
+  if (calMode) document.documentElement.classList.add('cal');
+
+  function esc(s){ return String(s).replace(/"/g,'&quot;'); }
+
+  function drawHotspots(){
+    svg.innerHTML = '';
+    hotspots.forEach(h=>{
+      const a = document.createElementNS('http://www.w3.org/2000/svg','a');
+      a.setAttribute('class','hs');
+      a.setAttribute('href',h.href);
+      a.setAttribute('aria-label',h.label);
+      if (/^https?:\/\//i.test(h.href)) {
+        a.setAttribute('target','_blank');
+        a.setAttribute('rel','noopener');
+      }
+      const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      r.setAttribute('x',h.x); r.setAttribute('y',h.y);
+      r.setAttribute('width',h.w); r.setAttribute('height',h.h);
+      a.appendChild(r);
+      svg.appendChild(a);
+    });
   }
+
+  function setViewBoxByImage(){
+    const w = img.naturalWidth || 1366;
+    const h = img.naturalHeight || 768;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  }
+
+  // -------- Calibration (اختیاری) --------
+  const toolbar = document.getElementById('toolbar');
+  const undoBtn = document.getElementById('undoBtn');
+  const exportBtn = document.getElementById('exportBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const jsonOut = document.getElementById('jsonOut');
+
+  let drawing = false, sx=0, sy=0, tempRect=null;
+
+  function pt(evt){
+    const p = svg.createSVGPoint();
+    p.x = evt.clientX; p.y = evt.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  if (calMode){
+    svg.style.pointerEvents = 'auto';
+    toolbar.style.display = 'flex';
+
+    svg.addEventListener('mousedown', (e)=>{
+      if (e.target.closest('.hs')) return;
+      drawing = true;
+      const p = pt(e); sx = p.x; sy = p.y;
+      tempRect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      tempRect.setAttribute('class','cal-rect');
+      tempRect.setAttribute('x',sx); tempRect.setAttribute('y',sy);
+      tempRect.setAttribute('width',1); tempRect.setAttribute('height',1);
+      svg.appendChild(tempRect);
+    });
+
+    svg.addEventListener('mousemove', (e)=>{
+      if (!drawing || !tempRect) return;
+      const p = pt(e);
+      const x = Math.min(sx,p.x), y = Math.min(sy,p.y);
+      const w = Math.abs(p.x-sx), h = Math.abs(p.y-sy);
+      tempRect.setAttribute('x',x); tempRect.setAttribute('y',y);
+      tempRect.setAttribute('width',w); tempRect.setAttribute('height',h);
+    });
+
+    window.addEventListener('mouseup', ()=>{
+      if (!drawing || !tempRect) return;
+      drawing = false;
+      const x = Math.round(+tempRect.getAttribute('x'));
+      const y = Math.round(+tempRect.getAttribute('y'));
+      const w = Math.round(+tempRect.getAttribute('width'));
+      const h = Math.round(+tempRect.getAttribute('height'));
+      tempRect.remove(); tempRect = null;
+      if (w < 8 || h < 8) return;
+
+      const id = prompt('id?', 'new-area');
+      if (!id) return;
+      const href = prompt('href?', '#');
+      const label = prompt('label?', id) || id;
+      hotspots.push({id, x, y, w, h, href:href||'#', label});
+      drawHotspots();
+    });
+
+    undoBtn.onclick = ()=>{ hotspots.pop(); drawHotspots(); };
+    exportBtn.onclick = ()=>{
+      jsonOut.value = JSON.stringify(hotspots, null, 2);
+    };
+    copyBtn.onclick = async ()=>{
+      jsonOut.value = JSON.stringify(hotspots, null, 2);
+      await navigator.clipboard.writeText(jsonOut.value);
+      alert('JSON کپی شد');
+    };
+  }
+
+  function init(){
+    setViewBoxByImage();
+    drawHotspots();
+  }
+  if (img.complete) init(); else img.addEventListener('load', init);
 </script>
 </body>
 </html>
